@@ -12,4 +12,55 @@ The POST request can attach a serialized JSON object to filter the results. The 
         "FetchOffset" : <The offset for the search request. Value for this key will be an unsigned integer.>
         "IncludesSubentities" : <Whether the search request should include subentities. Value for this key will be a Boolean. Defaults to false (if omitted).>
         "SortDescriptors" : <The descriptors the search request should use to sort the results. Value for this key will an array of JSON dictionaries representing sort descriptors.>
+    }    
+
+
+# Search Sort Descriptors
+
+The sort descriptors are encoded as an array of JSON objects representing an individual sort descriptor. Each sort descriptor JSON object has the property name as key, and ascending as value.
+
+    {
+        "SortDescriptors" : [ {"propertyName1" : true}, {"propertyName2" : false}, ...]
     }
+
+# Search Predicate
+
+The JSON object representing the search predicate supports compound predicates, allowing for very complex predicates. The JSON object encoding a predicate, starts with a key defining the type of predicate.
+
+Possible values:
+
+    Comparison
+    Compound
+
+Examples:
+
+    {
+        "Predicate" :
+            {   
+                "Comparison" : <Comparison predicate JSON object>
+            }
+    }
+
+    {
+        "Predicate" :
+            {   
+                "Compound" : <Compound predicate JSON object>
+            }
+    }
+
+
+
+## Comparison Predicate
+
+You can have a simple comparison predicate:
+
+    {
+        "Predicate" : 
+        {
+            "Operator" : <Operator value. Required.>
+            "Modifier" : <Modifer >
+        }
+    }
+
+# Response
+
