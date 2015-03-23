@@ -1,6 +1,6 @@
 The Search API is the method for performing remote fetch requests. The URL for the Search API is
 
-```POST /search/entityName```
+    POST /search/entityName
 
 # Search Parameters
 
@@ -25,14 +25,14 @@ The sort descriptors are encoded as an array of JSON objects representing an ind
 
 # Search Predicate
 
-The JSON object representing the search predicate supports compound predicates, allowing for very complex predicates. The JSON object encoding a predicate, starts with a key defining the type of predicate.
+The JSON object representing the search predicate supports compound predicates, allowing for very complex predicates. The JSON object encoding a predicate starts with a key defining the type of predicate and the predicate itself as the value.
 
 Possible values:
 
     Comparison
     Compound
 
-Examples:
+Schema:
 
     {
         "Predicate" :
@@ -48,19 +48,62 @@ Examples:
             }
     }
 
-
-
 ## Comparison Predicate
 
-You can have a simple comparison predicate:
+JSON Object uses the following schema:
 
     {
         "Predicate" : 
-        {
-            "Operator" : <Operator value. Required.>
-            "Modifier" : <Modifer >
-        }
+            {
+                "Comparison" :
+                {
+                    "Key" : <Name of the property to perform the comparison against. Required.>
+                    "Value" : <The JSON-compatible attribute or relationship value. Required.>
+                    "Operator" : <Operator value. Required.>
+                    "Modifier" : <Modifer value. Optional, defaults to Direct.>
+                    "Options" : <Array of option values. Optional.>
+                }
+            }
     }
+
+### Comparison Operators
+
+Comparison operator values are strings.
+
+    <
+    <=
+    >
+    >=
+    =
+    !=
+    MATCHES
+    LIKE
+    BEGINSWITH
+    ENDSWITH
+    IN
+    CONTAINS
+    BETWEEN
+
+### Comparison Modifier
+
+Comparison modifier values are strings.
+
+    DIRECT // Compare directly the left and right hand sides
+    ANY // Match with any entry in the destination of a to-many relationship
+    ALL // Compare all entries in the destination of a to-many relationship
+
+### Comparison Options
+
+Comparison option values are strings.
+
+    [c] // Case Insensitive
+    [d] // Diacritic Insensitive
+    [n] // Normalized
+    [l] // Locale Sensitive
+
+## Compound Predicate
+
+
 
 # Response
 
