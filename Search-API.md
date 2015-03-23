@@ -4,7 +4,7 @@ The Search API is the method for performing remote fetch requests. The URL for t
 
 # Search Parameters
 
-The POST request can attach a serialized JSON object to filter the results. The JSON body (predicate) is optional, and all predicate parameters are optional. The JSON body encoding the Search Parameters uses the following schema:
+The POST request can attach a serialized JSON object to filter the results. A JSON body is optional, and all search parameters are optional. The JSON body encoding the Search Parameters uses the following schema:
 
     {
         "Predicate" : <JSON object representing the search predicate.>,
@@ -20,7 +20,7 @@ The POST request can attach a serialized JSON object to filter the results. The 
 The sort descriptors are encoded as an array of JSON objects representing an individual sort descriptor. Each sort descriptor JSON object has the property name as key, and ascending as value.
 
     {
-        "SortDescriptors" : [ {"propertyName1" : true}, {"propertyName2" : false}, ...]
+        "SortDescriptors" : [{"propertyName1" : true}, {"propertyName2" : false}, ...]
     }
 
 # Search Predicate
@@ -40,7 +40,9 @@ Schema:
                 "Comparison" : <Comparison predicate JSON object>
             }
     }
-
+ 
+ Or:
+ 
     {
         "Predicate" :
             {   
@@ -57,10 +59,10 @@ JSON Object uses the following schema:
             {
                 "Comparison" :
                 {
-                    "Key" : <Name of the property to perform the comparison against. Required.>
-                    "Value" : <The JSON-compatible attribute or relationship value. Required.>
-                    "Operator" : <Operator value. Required.>
-                    "Modifier" : <Modifer value. Optional, defaults to Direct.>
+                    "Key" : <Name of the property to perform the comparison against. Required.>,
+                    "Value" : <The JSON-compatible attribute or relationship value. Required.>,
+                    "Operator" : <Operator value. Required.>,
+                    "Modifier" : <Modifer value. Optional, defaults to Direct.>,
                     "Options" : <Array of option values. Optional.>
                 }
             }
@@ -103,7 +105,29 @@ Comparison option values are strings.
 
 ## Compound Predicate
 
+Compound predicate JSON objects consist of the type of compound predicate, and its subpredicates. 
 
+    {
+        "Predicate" : 
+        {
+            "Compound" : 
+            {
+                "PredicateType" : <Compound predicate type value>,
+                "Subpredicates" : [ <Comparison Predicate JSON Object>, <Compound Predicate JSON Object>, ...]
+            }
+        }
+    }
+
+### Compound Predicate Type
+
+Values are strings:
+
+    Not
+    And
+    Or
 
 # Response
 
+If no error occurred, the server will return an HTTP status code of 200, and a JSON array representing the results.
+
+    [ {"EntityName1" : resourceID1}, {"EntityName2" : resourceID2 }, ... ]
